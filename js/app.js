@@ -372,6 +372,18 @@
     }, 0);
   }
 
+  // How a level is written in tooltips: the level without implants (career
+  // bonus included), then the implant bonus in brackets, e.g. "3 (+1 implant)"
+  // for a total of 4. Requirements still use the total; this only keeps the
+  // implant bonus from being counted twice on screen.
+  function levelText(key, html = false) {
+    const [g, id] = key.split(".");
+    const imp = implantReqBonus(key);
+    if (!imp) return String(level(g, id));
+    const br = `(+${imp} implant)`;
+    return `${level(g, id)} ${html ? `<span class="imp">${br}</span>` : br}`;
+  }
+
   // Equips or removes an implant. Clicks that can't equip (not researched, or no
   // free slot) do nothing; the tooltip already explains why.
   function toggleImplant(item) {
@@ -880,9 +892,9 @@
     document.getElementById("psiFill").style.setProperty("--fill", (s.pp / s.ppCap) * 100 + "%");
     ui.poolTips = {
       hp: [`Maximum hit points: ${s.hp}`,
-        `${diff}: ${s.p.hpBase} + ${s.p.hpPerEnd} × END (${s.end}${s.endImp ? `, +${s.endImp} implant` : ""})${s.hpBonus ? ` + ${s.hpBonus} from Tank` : ""}\nUp to ${s.hpCap} with END ${s.endTop} (6 + EndurBoost) and Tank`],
+        `${diff}: ${s.p.hpBase} + ${s.p.hpPerEnd} × END ${levelText("attributes.end")}${s.hpBonus ? ` + ${s.hpBonus} from Tank` : ""}\nUp to ${s.hpCap} with END ${s.endTop} (6 + EndurBoost) and Tank`],
       psi: [`Maximum psi points: ${s.pp}`,
-        `${diff}: ${s.p.psiBase} + ${s.p.psiPerPsi} × PSI (${s.psi}${s.psiImp ? `, +${s.psiImp} implant` : ""}) + ${s.tierBonus} from Neural Capacity tiers\nUp to ${s.ppCap} with PSI ${s.psiTop} (6 + PsiBoost) and all five tiers`]
+        `${diff}: ${s.p.psiBase} + ${s.p.psiPerPsi} × PSI ${levelText("attributes.psi")} + ${s.tierBonus} from Neural Capacity tiers\nUp to ${s.ppCap} with PSI ${s.psiTop} (6 + PsiBoost) and all five tiers`]
     };
     document.getElementById("hpPool").setAttribute("aria-label", ui.poolTips.hp[0]);
     document.getElementById("psiPool").setAttribute("aria-label", ui.poolTips.psi[0]);
@@ -948,7 +960,8 @@
     const def = DB.disciplines[group];
     const cur = level(group, e.id);
     const b = bonus(group, e.id);
-    // the career bonus rides on the title line so it never adds a row to the help box
+    // the career bonus rides on the title line so it never adds a row to the help
+    // box; the number before it is the level without that bonus ("1 (+2 Marine)" for 3)
     const career = b ? ` <span class="h-career" title="Free levels from your career">(+${b} ${esc(branchOf(state.career).short)})</span>` : "";
     let line;
     if (cur >= def.max) line = `<span class="h-cost">Maximum trainable level (${def.max}) reached.</span>`;
@@ -958,7 +971,7 @@
         ? `<span class="h-warn">Level ${cur + 1} costs ${c} modules — only ${Math.max(0, remaining())} left.</span>`
         : `<span class="h-cost">Level ${cur + 1} costs ${c} modules.</span>`;
     }
-    return `<span class="h-title">${esc(e.name)}: ${cur}${career}</span>${esc(e.desc)}${line}`;
+    return `<span class="h-title">${esc(e.name)}: ${cur - b}${career}</span>${esc(e.desc)}${line}`;
   }
 
   function renderTrainingPanel(group) {
@@ -1257,7 +1270,7 @@
         const id = state.implants[k];
         if (id) showTooltip(DB.itemById[id], ev);
         else if (k >= implantSlots()) showTextTooltip("Second implant slot", "Install the Cybernetically Enhanced O/S upgrade to use two implants at once.", ev);
-        else showTextTooltip("Empty implant slot", `${say().click} an implant in the inventory to equip it.`, ev);
+        else showTextTooltip("Empty implant slot", `${say().click} an available implant to equip it.`, ev);
       });
       slot.setAttribute("data-tip", "");
       slot.addEventListener("mousemove", moveTooltip);
@@ -1321,11 +1334,36 @@
       cell.setAttribute("aria-label", `${item.name}${ok ? "" : " (requirements not met)"}${equipped ? ", equipped" : ""}`);
     });
     renderImplantSlots();
+    renderCapacity();
     if (ui.tipItem) {
       fillTooltip(ui.tipItem);
       // its height changes with the text, so keep it clear of the tapped item
       if (touchUi() && ui.tipAnchor) placeBeside(ui.tipAnchor);
     }
+  }
+
+  /* --- inventory capacity --- */
+
+  // STR sets how many inventory slots the player has: 30 at STR 1, +3 per
+  // level, up to 45 at STR 6. An equipped BrawnBoost counts.
+  const invSlots = () => DB.disciplines.attributes.entries.find(e => e.id === "str").inventorySlots;
+
+  function buildCapacity() {
+    document.getElementById("capacityMax").textContent = invSlots()[invSlots().length - 1];
+    tip(document.getElementById("capacityCount"), () => ui.capTip);
+  }
+
+  function renderCapacity() {
+    const table = invSlots();
+    const top = table.length;
+    const slotsAt = str => table[Math.min(Math.max(str, 1), top) - 1];
+    const imp = implantReqBonus("attributes.str");
+    const str = level("attributes", "str") + imp;
+    const slots = slotsAt(str);
+    document.getElementById("capacityValue").textContent = slots;
+    const next = str < top ? `\nNext STR level: +${slotsAt(str + 1) - slots} slots.` : "";
+    ui.capTip = [`Inventory capacity: ${slots} slots`,
+      `STR ${levelText("attributes.str")}: ${table[0]} slots at STR 1, +${table[1] - table[0]} for each level up to ${table[top - 1]} at STR ${top}. STR above ${top} adds no slots.${next}`];
   }
 
   /* --- tooltip --- */
@@ -1336,8 +1374,7 @@
       ? reqs.map(r => {
           const have = reqValue(r.key);
           const ok = have >= r.level;
-          const imp = implantReqBonus(r.key);
-          const haveTxt = imp ? `${have} <span class="imp">(+${imp} implant)</span>` : have;
+          const haveTxt = levelText(r.key, true);
           return `<div class="tt-req ${ok ? "ok" : "no"}"><span>${ok ? "✓" : "✗"} ${esc(reqLabel(r.key))} ${r.level}${r.tag ? ` <span class="tag">(${esc(r.tag)})</span>` : ""}</span><span class="have">${haveTxt}</span></div>`;
         }).join("")
       : `<div class="tt-none">No requirements</div>`;
@@ -1680,6 +1717,7 @@
     buildPsiPanel();
     buildOsPanel();
     buildInventory();
+    buildCapacity();
     buildCareerModal();
     document.body.classList.remove("booting");
     layoutBarLabels();   // the bar had no width while the page was hidden

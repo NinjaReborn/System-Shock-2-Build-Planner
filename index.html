@@ -89,10 +89,16 @@
     </section>
 
     <section class="frame inventory-frame" aria-labelledby="invTitle">
-      <h2 class="frame-tab" id="invTitle">Inventory</h2>
-      <div class="inv-legend">
-        <span><i class="dot ok"></i>Requirements met</span>
-        <span><i class="dot no"></i>Greyed out: Requirements not met</span>
+      <h2 class="frame-tab" id="invTitle">Armory</h2>
+      <div class="armory-head">
+        <div class="inv-legend">
+          <span><i class="dot ok"></i>Requirements met</span>
+          <span><i class="dot no"></i>Greyed out: Requirements not met</span>
+        </div>
+        <p class="capacity" id="capacity">
+          <svg class="capacity-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5v-1a2 2 0 0 1 4 0v1"/><rect x="2.75" y="3.5" width="10.5" height="11" rx="2.5"/><path d="M5.5 9h5v3.25h-5z"/></svg>
+          <span>Inventory capacity: <span class="capacity-count" id="capacityCount"><b id="capacityValue">30</b> / <span id="capacityMax">45</span> slots</span></span>
+        </p>
       </div>
       <div class="inventory" id="inventory"></div>
     </section>
@@ -108,7 +114,7 @@
         <p><b>Careers:</b> Start by picking your career path from UNN Marines, the UNN Navy or the OSA, then one posting for each of the three years of service. The planner shows the bonuses each choice gives and what they are worth in modules.</p>
         <p><b>Upgrade units:</b> Spend Cyber Modules to raise your attributes, tech skills, weapon skills and buy psi powers by tier. The costs scale with the selected difficulty level.</p>
         <p><b>O/S upgrades and implants:</b> Install up to four O/S upgrades (one for each station) and equip implants to further boost your stats.</p>
-        <p><b>Weapons and armor:</b> Check which weapons and armor you are able to equip based on your current build. You can hover the mouse over any item to see its requirements.</p>
+        <p><b>Weapons and armor:</b> Check which weapons and armor you are able to equip based on your current build. You can hover the mouse over any item to see its requirements. The Armory also shows how many inventory slots your Strength gives you.</p>
         <p>Your build saves in the browser and in the page URL, so you can share it with anyone!</p>
       </div>
     </div>

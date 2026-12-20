@@ -7,7 +7,9 @@
     "min": 1,
     "max": 6,
     "entries": [
-      { "id": "str", "label": "Strength", "name": "Strength (STR)", "desc": "Strength determines your inventory capacity, and the amount of damage you inflict in hand-to-hand combat. All armor and some weapons have a minimum STR requirement." },
+      { "id": "str", "label": "Strength", "name": "Strength (STR)", "desc": "Strength determines your inventory capacity, and the amount of damage you inflict in hand-to-hand combat. All armor and some weapons have a minimum STR requirement.",
+        "_inventoryComment": "Inventory slots at STR 1-6 (System Shock Wiki, 'Strength'). STR above 6 adds nothing.",
+        "inventorySlots": [30, 33, 36, 39, 42, 45] },
       { "id": "end", "label": "Endurance", "name": "Endurance (END)", "desc": "Endurance determines your maximum hit points, and your resistance to radiation and toxins." },
       { "id": "psi", "label": "Psionics", "name": "Psionic Ability (PSI)", "desc": "Psionic Ability determines your skill in using psionic disciplines. The duration, range, and damage inflicted by psionic disciplines can depend on PSI." },
       { "id": "agi", "label": "Agility", "name": "Agility (AGI)", "desc": "Agility determines your movement speed, and reduces falling damage and weapon kickback." },
