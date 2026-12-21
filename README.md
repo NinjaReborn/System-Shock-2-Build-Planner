@@ -15,7 +15,7 @@ A single-page build planner for *System Shock 2: 25th Anniversary Remaster*, wri
 - The difficulty buttons switch the cost tables (Easy ×0.85, Hard ×1.4, Impossible ×1.8, rounded down).
 - The **Implants** panel next to the O/S Upgrades unit lists every implant. Click one to **equip** it: one slot, or two with the Cybernetically Enhanced O/S upgrade. When every slot is taken, you have to remove an equipped implant before equipping another. The **Active effects** readout below lists what the equipped implants do. While equipped, a stat implant's bonus counts toward other items' requirements and the HP/psi bars (EndurBoost, PsiBoost), but not toward upgrade costs. ExperTech's bonus never counts toward requirements. An equipped implant is removed if the build stops meeting its requirements, for example when you refund the Research it needs.
 - Hover an item in the **Armory** to see its requirements. Items whose requirements aren't met are greyed out, and the skills they need light up in the upgrade units.
-- The Armory also shows your **inventory capacity**: 30 slots at STR 1, +3 per level, up to 45 at STR 6. An equipped BrawnBoost counts; STR above 6 adds nothing. Hover it for the details.
+- The Armory also shows your **inventory capacity**: 30 slots at STR 1, +3 per level, up to 45 at STR 6. An equipped BrawnBoost counts; STR above 6 adds nothing.
 - The build is saved in the browser and in the URL hash, so you can share it by copying the link. Opening someone else's link doesn't overwrite your own saved build: a notice lets you **keep** the linked build or **restore** yours.
 
 The fonts in `assets/fonts` are Michroma and Rajdhani (Latin subset), both under the SIL Open Font License.
