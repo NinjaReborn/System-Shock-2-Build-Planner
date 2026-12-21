@@ -2,7 +2,7 @@
 
 A single-page build planner for *System Shock 2: 25th Anniversary Remaster*, written in plain HTML5, CSS3 and JavaScript. It uses the game's own upgrade-unit art.
 
-**Open the planner: [rosumihai.github.io/System-Shock-2-Build-Planner](https://rosumihai.github.io/System-Shock-2-Build-Planner/)**
+**Open the planner: [ninjareborn.github.io/System-Shock-2-Build-Planner](https://ninjareborn.github.io/System-Shock-2-Build-Planner/)**
 
 ## Using it
 
