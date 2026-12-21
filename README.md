@@ -18,18 +18,4 @@ A single-page build planner for *System Shock 2: 25th Anniversary Remaster*, wri
 - The Armory also shows your **inventory capacity**: 30 slots at STR 1, +3 per level, up to 45 at STR 6. An equipped BrawnBoost counts; STR above 6 adds nothing. Hover it for the details.
 - The build is saved in the browser and in the URL hash, so you can share it by copying the link. Opening someone else's link doesn't overwrite your own saved build: a notice lets you **keep** the linked build or **restore** yours.
 
-## Data (`data/*.json`)
-
-| File | Contents |
-|---|---|
-| `costs.json` | Module cost tables for each difficulty, and the 882 module cap (the Remaster's total) |
-| `disciplines.json` | Attributes, weapon skills and tech skills (min/max values, help text) |
-| `psi.json` | The 5 psi tiers: Neural Capacity plus 7 disciplines each, with icons and help text |
-| `items.json` | Weapons, armor and implants: icon, size in inventory cells, requirements, description |
-| `careers.json` | Service branches, basic training and the three yearly postings, with their free bonuses |
-| `os-upgrades.json` | The 16 O/S upgrades (icon, Remaster description, effects) and the 4 O/S stations |
-| `decks.json` | Cyber Modules obtainable on each level, which places the markers on the module bar |
-
-Costs, requirements and icon assignments come from the game's `shock2.gam` and string files, including the Remaster's implant colour fix. The module counts per level come from the System Shock Wiki.
-
 The fonts in `assets/fonts` are Michroma and Rajdhani (Latin subset), both under the SIL Open Font License.
